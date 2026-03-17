@@ -1,0 +1,17 @@
+{
+  "name": "waline-server-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Complete Practice for Deploying the Server-Side Project of Waline Comment System to the Vercel Platform",
+  "license": "MIT",
+  "author": {
+    "name": "anyfork",
+    "email": "anyfork@gmail.com"
+  },
+  "dependencies": {
+    "@waline/vercel": "latest"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

@@ -1,0 +1,46 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "installCommand": "npm install --registry=https://registry.npmmirror.com",
+    "functions": {
+        "api/index.js": {
+            "memory": 2048,
+            "maxDuration": 10,
+            "runtime": "@vercel/node@5.6.15",
+            "regions": [
+                "hkg1"
+            ]
+        }
+    },
+    "routes": [
+        {
+            "src": "/favicon.ico",
+            "dest": "/public/favicon.ico"
+        },
+        {
+            "src": "/robots.txt",
+            "dest": "/public/robots.txt",
+            "headers": {
+                "Cache-Control": "no-cache, no-store, must-revalidate",
+                "Pragma": "no-cache",
+                "Expires": "0"
+            }
+        },
+        {
+            "src": "/(css|js|img|fonts)/.*",
+            "dest": "/public/$1/$0",
+            "headers": {
+                "Cache-Control": "public, max-age=31536000, immutable",
+                "Access-Control-Allow-Origin": "*"
+            }
+        },
+        {
+            "src": "/(.*)",
+            "dest": "api/index.js",
+            "headers": {
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+                "Access-Control-Allow-Headers": "Content-Type, Authorization"
+            }
+        }
+    ]
+}
